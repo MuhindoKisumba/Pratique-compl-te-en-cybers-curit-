@@ -1,0 +1,153 @@
+############################################################
+# PRATIQUE CYBERSECURITE 1 : RECONNAISSANCE RESEAU
+# OUTIL : NMAP
+# OBJECTIF : DECOUVRIR LES MACHINES ET SERVICES D'UN RESEAU
+############################################################
+
+
+##############################
+# 1. DECOUVERTE DES MACHINES
+##############################
+
+# Scan du réseau pour trouver les machines actives
+nmap -sn 192.168.1.0/24
+
+# Explication
+# -sn  : scan ping uniquement
+# /24  : scan tout le réseau
+
+
+##############################
+# 2. SCAN DES PORTS OUVERTS
+##############################
+
+# Scan complet de tous les ports
+nmap -sS -p- 192.168.1.10
+
+# Explication
+# -sS : SYN scan (scan discret)
+# -p- : scanner tous les ports
+
+
+##############################
+# 3. DETECTION DES SERVICES
+##############################
+
+# Détection des versions des services
+nmap -sV 192.168.1.10
+
+# Explication
+# -sV : détecte la version des services
+
+
+##############################
+# 4. DETECTION SYSTEME
+##############################
+
+# Identification du système d'exploitation
+nmap -O 192.168.1.10
+
+# Explication
+# -O : détection OS
+
+
+##############################
+# 5. SCAN COMPLET PROFESSIONNEL
+##############################
+
+nmap -A -T4 192.168.1.10
+
+# Explication
+# -A : scan avancé
+# -T4 : vitesse rapide
+
+
+##############################
+# 6. SCAN DE VULNERABILITES
+##############################
+
+nmap --script vuln 192.168.1.10
+
+
+##############################
+# 7. EXPORTER LES RESULTATS
+##############################
+
+# Export normal
+nmap -A 192.168.1.10 -oN scan.txt
+
+# Export XML
+nmap -A 192.168.1.10 -oX scan.xml
+
+# Export tous formats
+nmap -A 192.168.1.10 -oA rapport_scan
+
+
+##############################
+# 8. SCAN RESEAU ENTREPRISE
+##############################
+
+nmap -sS -sV -O -p- 192.168.1.0/24
+
+
+##############################
+# 9. DETECTION FIREWALL
+##############################
+
+nmap -sA 192.168.1.10
+
+
+##############################
+# 10. SCAN SILENCIEUX
+##############################
+
+nmap -sS -T2 192.168.1.10
+
+
+############################################################
+# ANALYSE DES RESULTATS
+############################################################
+
+# Exemple de résultats
+
+# PORT     STATE SERVICE
+# 21/tcp   open  ftp
+# 22/tcp   open  ssh
+# 80/tcp   open  http
+# 3306/tcp open  mysql
+
+# Analyse sécurité :
+
+# FTP  : risque accès anonyme
+# SSH  : risque brute force
+# HTTP : vulnérabilité web
+# MYSQL: accès base de données
+
+
+############################################################
+# BONNES PRATIQUES DEFENSIVES
+############################################################
+
+# fermer les ports inutiles
+ufw enable
+ufw deny 21
+ufw deny 3306
+
+# sécuriser SSH
+nano /etc/ssh/sshd_config
+PermitRootLogin no
+PasswordAuthentication no
+
+systemctl restart ssh
+
+
+############################################################
+# COMMANDE POUR TESTER SON PROPRE RESEAU
+############################################################
+
+nmap -sS -sV -O --script vuln 192.168.1.0/24
+
+
+############################################################
+# FIN DU LAB CYBERSECURITE
+############################################################
